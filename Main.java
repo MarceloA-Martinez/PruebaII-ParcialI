@@ -4,17 +4,20 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Scanner entrada = new Scanner(System.in);
+        Scanner n = new Scanner(System.in);
         GestorTareas gestor = new GestorTareas();
 
         int opcion = 0;
+        int numero = 0;
+        String textoOpcion;
+        String textoNumero;
+        String descripcion;
 
         while (opcion != 4) {
             mostrarMenu();
 
-            System.out.print(" ");
-            System.out.print("Selecciona una opcion: ");
-            String textoOpcion = entrada.nextLine();
+            System.out.print("Selecciona una opción: ");
+            textoOpcion = n.nextLine();
 
             try {
                 opcion = Integer.parseInt(textoOpcion);
@@ -25,10 +28,10 @@ public class Main {
             switch (opcion) {
                 case 1:
                     System.out.print("Ingresa la nueva tarea: ");
-                    String descripcion = entrada.nextLine();
+                    descripcion = n.nextLine();
 
                     if (descripcion.isEmpty()) {
-                        System.out.println("\nLa tarea no puede estar vacia.");
+                        System.out.println("\nLa tarea no puede estar vacía.");
                     } else {
                         gestor.agregarTarea(descripcion);
                     }
@@ -39,14 +42,14 @@ public class Main {
                     break;
 
                 case 3:
-                    System.out.print("Numero de tarea a completar: ");
-                    String textoNumero = entrada.nextLine();
+                    System.out.print("Número de tarea a completar: ");
+                    textoNumero = n.nextLine();
 
                     try {
-                        int numero = Integer.parseInt(textoNumero);
+                        numero = Integer.parseInt(textoNumero);
                         gestor.completarTarea(numero);
                     } catch (NumberFormatException e) {
-                        System.out.println("\nDebes ingresar un numero.");
+                        System.out.println("\nDebes ingresar un número.");
                     }
                     break;
 
@@ -55,18 +58,18 @@ public class Main {
                     break;
 
                 default:
-                    System.out.println("\nOpcion invalida.");
+                    System.out.println("\nOpción inválida.");
                     break;
             }
 
             System.out.println();
         }
 
-        entrada.close();
+        n.close();
     }
 
     public static void mostrarMenu() {
-        System.out.println("Gestor de tareas: ");
+        System.out.println("GESTOR DE TAREAS");
         System.out.println(" ");
         System.out.println("1. Agregar tarea");
         System.out.println("2. Mostrar tareas");
