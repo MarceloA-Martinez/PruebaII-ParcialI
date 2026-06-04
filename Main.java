@@ -12,7 +12,8 @@ public class Main {
         while (opcion != 4) {
             mostrarMenu();
 
-            System.out.print("Selecciona una opción: ");
+            System.out.print(" ");
+            System.out.print("Selecciona una opcion: ");
             String textoOpcion = entrada.nextLine();
 
             try {
@@ -27,7 +28,7 @@ public class Main {
                     String descripcion = entrada.nextLine();
 
                     if (descripcion.isEmpty()) {
-                        System.out.println("\nLa tarea no puede estar vacía.");
+                        System.out.println("\nLa tarea no puede estar vacia.");
                     } else {
                         gestor.agregarTarea(descripcion);
                     }
@@ -38,14 +39,14 @@ public class Main {
                     break;
 
                 case 3:
-                    System.out.print("Número de tarea a completar: ");
+                    System.out.print("Numero de tarea a completar: ");
                     String textoNumero = entrada.nextLine();
 
                     try {
                         int numero = Integer.parseInt(textoNumero);
                         gestor.completarTarea(numero);
                     } catch (NumberFormatException e) {
-                        System.out.println("\nDebes ingresar un número.");
+                        System.out.println("\nDebes ingresar un numero.");
                     }
                     break;
 
@@ -54,7 +55,7 @@ public class Main {
                     break;
 
                 default:
-                    System.out.println("\nOpción inválida.");
+                    System.out.println("\nOpcion invalida.");
                     break;
             }
 
@@ -65,8 +66,8 @@ public class Main {
     }
 
     public static void mostrarMenu() {
-        System.out.println("GESTOR DE TAREAS");
-        System.out.println("====================");
+        System.out.println("Gestor de tareas: ");
+        System.out.println(" ");
         System.out.println("1. Agregar tarea");
         System.out.println("2. Mostrar tareas");
         System.out.println("3. Completar tarea");

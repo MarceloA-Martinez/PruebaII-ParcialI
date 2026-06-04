@@ -35,8 +35,8 @@ public class GestorTareas {
     public void mostrarTareas() {
         ArrayList<Tarea> tareas = leerTareas();
 
-        System.out.println("\nLISTA DE TAREAS");
-        System.out.println("====================");
+        System.out.println("\nLista de tareas: ");
+        System.out.println(" ");
 
         if (tareas.isEmpty()) {
             System.out.println("No hay tareas guardadas.");
@@ -58,7 +58,7 @@ public class GestorTareas {
         ArrayList<Tarea> tareas = leerTareas();
 
         if (numero < 1 || numero > tareas.size()) {
-            System.out.println("\nNúmero de tarea inválido.");
+            System.out.println("\nNumero de tarea invalido.");
             return;
         }
 
